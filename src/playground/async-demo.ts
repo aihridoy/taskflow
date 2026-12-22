@@ -16,3 +16,7 @@ cookAsync("rice")
 	})
 	.then((chicken) => console.log(chicken))
 	.catch((err) => err.message)
+
+cookAsync("")
+	.then((res) => console.log(res))
+	.catch((err) => console.log(err.message))

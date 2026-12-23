@@ -34,7 +34,7 @@ const main = async () => {
 	if (!user) {
 		console.log("User not found")
 	} else {
-		console.log("One user:", user.name, user.email)
+		console.log("One user:", user)
 	}
 
 	await db.$client.end()

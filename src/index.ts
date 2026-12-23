@@ -1,9 +1,6 @@
 import { eq } from "drizzle-orm"
 import { db } from "./db/index"
-import { usersTable } from "./db/schema/users"
-
-// Type of one row in the users table
-type User = typeof usersTable.$inferSelect
+import { type User, usersTable } from "./db/schema/users"
 
 const main = async () => {
 	// Insert users

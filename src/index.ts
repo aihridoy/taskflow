@@ -22,19 +22,44 @@ const main = async () => {
 	// console.log("Created:", created)
 
 	// Get all users
-	const users: User[] = await db.select().from(usersTable)
-	console.log("All users:", users)
-
+	// const users: User[] = await db.select().from(usersTable)
+	// console.log("All users:", users)
+	//
 	// Get one user by email
-	const [user]: User[] = await db
-		.select()
-		.from(usersTable)
-		.where(eq(usersTable.email, "sara@example.com"))
+	// const [user]: User[] = await db
+	// 	.select()
+	// 	.from(usersTable)
+	// 	.where(eq(usersTable.email, "sara@example.com"))
+	//
+	// if (!user) {
+	// 	console.log("User not found")
+	// } else {
+	// 	console.log("One user:", user)
+	// }
 
-	if (!user) {
-		console.log("User not found")
+	// Update one user
+	const [updated]: User[] = await db
+		.update(usersTable)
+		.set({ age: 25 })
+		.where(eq(usersTable.email, "sara@example.com"))
+		.returning()
+
+	if (!updated) {
+		console.log("No user to update")
 	} else {
-		console.log("One user:", user)
+		console.log("Updated:", updated)
+	}
+
+	// Delete one user
+	const [deleted]: User[] = await db
+		.delete(usersTable)
+		.where(eq(usersTable.email, "rahim@example.com"))
+		.returning()
+
+	if (!deleted) {
+		console.log("No user to delete")
+	} else {
+		console.log("Deleted:", deleted)
 	}
 
 	await db.$client.end()

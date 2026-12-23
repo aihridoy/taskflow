@@ -4,7 +4,15 @@ import { usersTable } from "./db/schema/users"
 const main = async () => {
 	const [created] = await db
 		.insert(usersTable)
-		.values({ name: "Sara", age: 24, email: "sara@example.com" })
+		.values([
+			{ name: "Rahim", age: 30, email: "rahim@example.com" },
+			{
+				name: "Karim",
+				age: 28,
+				email: "karim@example.com",
+				phone: "+8801700000000",
+			},
+		])
 		.returning()
 	console.log("Created:", created)
 

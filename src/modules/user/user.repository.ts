@@ -26,3 +26,12 @@ export const create = async (data: NewUser) => {
 	}
 	return user
 }
+
+export const update = async (id: number, data: Partial<NewUser>) => {
+	const [user] = await db
+		.update(usersTable)
+		.set(data)
+		.where(eq(usersTable.id, id))
+		.returning()
+	return user
+}

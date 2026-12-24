@@ -32,3 +32,12 @@ app.get("/api/users", async (_req: Request, res: Response) => {
 		data: users,
 	})
 })
+
+app.post("/api/users", async (req: Request, res: Response) => {
+	const [user] = await db.insert(usersTable).values(req.body).returning()
+	res.status(201).json({
+		success: true,
+		message: "User created successfully",
+		data: user,
+	})
+})

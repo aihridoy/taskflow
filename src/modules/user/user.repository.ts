@@ -1,6 +1,6 @@
 import { eq } from "drizzle-orm"
 import { db } from "../../db"
-import { usersTable } from "../../db/schema/users"
+import { NewUser, usersTable } from "../../db/schema/users"
 
 export const getAll = () => {
 	return db.select().from(usersTable)
@@ -16,5 +16,13 @@ export const findByEmail = async (email: string) => {
 		.select()
 		.from(usersTable)
 		.where(eq(usersTable.email, email))
+	return user
+}
+
+export const create = async (data: NewUser) => {
+	const [user] = await db.insert(usersTable).values(data).returning()
+	if (!user) {
+		throw new Error("Failed to crate user")
+	}
 	return user
 }

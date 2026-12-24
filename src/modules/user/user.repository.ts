@@ -35,3 +35,11 @@ export const update = async (id: number, data: Partial<NewUser>) => {
 		.returning()
 	return user
 }
+
+export const remove = async (id: number) => {
+	const [user] = await db
+		.delete(usersTable)
+		.where(eq(usersTable.id, id))
+		.returning()
+	return user
+}

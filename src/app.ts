@@ -1,6 +1,8 @@
 import cookieParser from "cookie-parser"
 import cors from "cors"
 import express, { type Request, type Response } from "express"
+import { db } from "./db"
+import { usersTable } from "./db/schema/users"
 
 export const app = express()
 
@@ -19,5 +21,14 @@ app.get("/", (_req: Request, res: Response) => {
 		success: true,
 		message: "This is root route",
 		author: "PH",
+	})
+})
+
+app.get("/api/users", async (_req: Request, res: Response) => {
+	const users = await db.select().from(usersTable)
+	res.status(200).json({
+		success: true,
+		message: "Users retrieved successfully",
+		data: users,
 	})
 })

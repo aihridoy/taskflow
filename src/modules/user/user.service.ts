@@ -1,3 +1,4 @@
+import type { NewUser } from "../../db/schema/users"
 import * as userRepository from "./user.repository" //namespace import
 
 export const getAllUsers = () => {
@@ -6,4 +7,8 @@ export const getAllUsers = () => {
 
 export const getUserById = (id: number) => {
 	return userRepository.findById(id)
+}
+
+export const createUser = (payload: NewUser) => {
+	return userRepository.create(payload)
 }

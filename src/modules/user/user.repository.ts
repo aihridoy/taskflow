@@ -22,7 +22,7 @@ export const findByEmail = async (email: string) => {
 export const create = async (data: NewUser) => {
 	const [user] = await db.insert(usersTable).values(data).returning()
 	if (!user) {
-		throw new Error("Failed to crate user")
+		throw new Error("Failed to create user")
 	}
 	return user
 }

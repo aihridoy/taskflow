@@ -11,8 +11,13 @@ export const getUserById = (id: number) => {
 
 export const createUser = async (payload: NewUser) => {
 	const existing = await userRepository.findByEmail(payload.email)
-	if (!existing) {
+	if (existing) {
 		throw new Error("Email already used")
 	}
-	return userRepository.create(payload)
+	const user = await userRepository.create(payload)
+
+	return {
+		ok: true as const,
+		data: user,
+	}
 }

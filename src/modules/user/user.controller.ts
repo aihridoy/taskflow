@@ -28,3 +28,22 @@ export const getAllUsers = async (_req: Request, res: Response) => {
 		data: users,
 	})
 }
+
+export const getUserById = async (req: Request, res: Response) => {
+	const id = Number(req.params.id)
+	const user = await userService.getUserById(id)
+
+	if (!user) {
+		res.status(404).json({
+			success: false,
+			message: "User not found",
+		})
+		return
+	}
+
+	res.status(200).json({
+		success: true,
+		message: "User retrieved successfully",
+		data: user,
+	})
+}

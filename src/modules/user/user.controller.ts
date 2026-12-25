@@ -18,3 +18,13 @@ export const createUser = async (req: Request, res: Response) => {
 		data: result.data,
 	})
 }
+
+export const getAllUsers = async (_req: Request, res: Response) => {
+	const users = await userService.getAllUsers()
+
+	res.status(200).json({
+		success: true,
+		message: "Users retrieved successfully",
+		data: users,
+	})
+}

@@ -52,6 +52,7 @@ app.get("/api/users/:id", async (req: Request, res: Response) => {
 			success: false,
 			message: "User not found",
 		})
+		return
 	}
 
 	res.status(200).json({

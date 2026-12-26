@@ -24,3 +24,42 @@ export const createUser = async (payload: NewUser) => {
 		data: user,
 	}
 }
+
+export const updateUser = async (id: number, payload: Partial<NewUser>) => {
+	const existing = await userRepository.findById(id)
+
+	if (!existing) {
+		return {
+			ok: false as const,
+			reason: "NOT_FOUND" as const,
+			error: "User not found",
+		}
+	}
+
+	if (payload.email !== undefined) {
+		const emailOwner = await userRepository.findByEmail(payload.email)
+
+		if (emailOwner && emailOwner.id !== id) {
+			return {
+				ok: false as const,
+				reason: "TAKEN_EMAIL" as const,
+				error: "Email already used",
+			}
+		}
+	}
+
+	const updated = await userRepository.update(id, payload)
+
+	if (!updated) {
+		return {
+			ok: false as const,
+			reason: "NOT_FOUND" as const,
+			error: "User not found",
+		}
+	}
+
+	return {
+		ok: true as const,
+		data: updated,
+	}
+}

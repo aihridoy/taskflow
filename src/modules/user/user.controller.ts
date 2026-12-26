@@ -48,7 +48,7 @@ export const getUserById = async (req: Request, res: Response) => {
 	})
 }
 
-export const updatedUser = async (req: Request, res: Response) => {
+export const updateUser = async (req: Request, res: Response) => {
 	const id = Number(req.params.id)
 	const result = await userService.updateUser(id, req.body)
 
@@ -58,6 +58,7 @@ export const updatedUser = async (req: Request, res: Response) => {
 			success: false,
 			message: result.error,
 		})
+		return
 	}
 
 	res.status(200).json({

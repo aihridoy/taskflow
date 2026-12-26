@@ -7,7 +7,7 @@ export const createUser = async (req: Request, res: Response) => {
 	if (!result.ok) {
 		res.status(409).json({
 			success: false,
-			message: result.message,
+			message: result.error,
 		})
 		return
 	}

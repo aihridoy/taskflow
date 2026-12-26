@@ -14,7 +14,7 @@ export const createUser = async (payload: NewUser) => {
 	if (existing) {
 		return {
 			ok: false as const,
-			message: "Email already used",
+			error: "Email already used",
 		}
 	}
 	const user = await userRepository.create(payload)

@@ -20,3 +20,5 @@ export const createUserSchema = z.object({
 		.max(20, { error: "phone must be text, 1-20 characters" })
 		.optional(),
 })
+
+export type CreateUserInputType = z.infer<typeof createUserSchema>

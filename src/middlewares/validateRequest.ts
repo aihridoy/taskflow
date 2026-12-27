@@ -4,5 +4,15 @@ import { z } from "zod"
 export const validateRequest = (schema: z.ZodType) => {
 	return async (req: Request, res: Response, next: NextFunction) => {
 		const result = await schema.safeParseAsync(req.body)
+		if (!result.success) {
+			res.status(400).json({
+				success: false,
+				message: result.error?.issues[0]?.message,
+				error: z.flattenError(result.error),
+			})
+			return
+		}
+		req.body = result.data
+		next()
 	}
 }
